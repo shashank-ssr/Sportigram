@@ -1,0 +1,152 @@
+.explore{
+
+padding:70px 6%;
+
+background:#08111f;
+
+}
+
+.explore-top{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:30px;
+
+}
+
+.explore-top h2{
+
+font-size:34px;
+
+color:white;
+
+}
+
+.explore-top button{
+
+width:45px;
+
+height:45px;
+
+border:none;
+
+margin-left:10px;
+
+border-radius:50%;
+
+background:#2563eb;
+
+color:white;
+
+cursor:pointer;
+
+font-size:18px;
+
+}
+
+.explore-slider{
+
+display:flex;
+
+gap:22px;
+
+overflow-x:auto;
+
+scroll-behavior:smooth;
+
+padding-bottom:10px;
+
+}
+
+.explore-slider::-webkit-scrollbar{
+
+display:none;
+
+}
+
+.explore-card{
+    position:relative;
+    min-width:300px;
+    height:340px;
+    overflow:hidden;
+    border-radius:20px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.explore-card:hover{
+
+transform:scale(1.04);
+
+}
+
+.explore-card img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+transition:.5s;
+
+}
+
+.explore-card:hover img{
+
+transform:scale(1.1);
+
+}
+
+.overlay{
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    padding:20px;
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,.95),
+        rgba(0,0,0,.45),
+        transparent
+    );
+    color:white;
+}
+
+.overlay h3{
+
+font-size:30px;
+
+margin-bottom:10px;
+
+}
+
+.overlay p{
+
+color:#ddd;
+
+line-height:1.6;
+
+}
+
+@media(max-width:768px){
+
+.explore-card{
+
+min-width:280px;
+
+height:380px;
+
+}
+
+.explore-top h2{
+
+font-size:24px;
+
+}
+
+}
