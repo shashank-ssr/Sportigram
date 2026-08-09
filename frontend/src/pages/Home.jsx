@@ -1,11 +1,11 @@
-import Navbar from "../componnets/navbar/Navbar";
+
 import Hero from "../componnets/hero/Hero";
 import Slider from "../componnets/slider/Slider";
 
 function Home() {
   return (
     <>
-      <Navbar />
+    
       <Hero />
       <Slider />
 

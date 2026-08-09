@@ -1,0 +1,384 @@
+
+/* =========================================
+   SPORTLINK - CRICKET PAGE
+========================================= */
+
+.cricket-page {
+  width: 100%;
+  min-height: 100vh;
+background:#07111f;
+ 
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.cricket-hero {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  overflow: hidden;
+}
+
+.hero-slide {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.88),
+      rgba(0, 0, 0, 0.45),
+      rgba(0, 0, 0, 0.15)
+    ),
+    linear-gradient(
+      to top,
+      #050505,
+      transparent 45%
+    );
+}
+
+.hero-overlay {
+  position: absolute;
+  z-index: 2;
+
+  left: 7%;
+  bottom: 75px;
+
+  max-width: 600px;
+}
+
+.hero-overlay span,
+.section-heading span,
+.intro-content span,
+.cricket-footer span {
+  display: block;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  color: #ff3b30;
+}
+
+.hero-overlay h1 {
+  margin: 12px 0;
+
+  font-size: 52px;
+  line-height: 1;
+
+  font-weight: 800;
+}
+
+.hero-overlay p {
+  margin: 0;
+
+  max-width: 520px;
+
+  color: #d0d0d0;
+
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   SLIDER DOTS
+========================================= */
+
+.slider-dots {
+  position: absolute;
+  z-index: 5;
+
+  left: 7%;
+  bottom: 30px;
+
+  display: flex;
+  gap: 8px;
+}
+
+.slider-dots span {
+  width: 28px;
+  height: 3px;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.slider-dots span.active {
+  background: #fff;
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+.cricket-intro {
+  padding: 90px 8%;
+
+  background: #070707;
+}
+
+.intro-content {
+  max-width: 850px;
+}
+
+.intro-content h2 {
+  margin: 15px 0 25px;
+
+  font-size: 46px;
+  line-height: 1.1;
+}
+
+.intro-content p {
+  max-width: 750px;
+
+  color: #aaa;
+
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   COMMON SECTIONS
+========================================= */
+
+.cricket-section {
+  padding: 90px 8%;
+
+  background: #050505;
+}
+
+.dark-section {
+  background: #090909;
+}
+
+.section-heading {
+  max-width: 750px;
+
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  margin: 12px 0;
+
+  font-size: 40px;
+  line-height: 1.15;
+}
+
+.section-heading p {
+  margin: 0;
+
+  color: #999;
+
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   EMPTY CONTENT
+   Backend data will come here later
+========================================= */
+
+.empty-content {
+  width: 100%;
+  min-height: 170px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px dashed #292929;
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.015);
+
+  color: #555;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.cricket-footer {
+  padding: 110px 8%;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #050505,
+      #000
+    );
+
+  border-top: 1px solid #181818;
+}
+
+.cricket-footer h2 {
+  margin: 15px 0 20px;
+
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.cricket-footer p {
+  max-width: 600px;
+
+  color: #888;
+
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .cricket-hero {
+    height: 400px;
+  }
+
+  .hero-overlay {
+    left: 6%;
+    bottom: 70px;
+    right: 6%;
+  }
+
+  .hero-overlay h1 {
+    font-size: 44px;
+  }
+
+  .cricket-intro,
+  .cricket-section {
+    padding: 75px 6%;
+  }
+
+  .intro-content h2 {
+    font-size: 40px;
+  }
+
+  .section-heading h2 {
+    font-size: 36px;
+  }
+
+  .cricket-footer {
+    padding: 90px 6%;
+  }
+
+  .cricket-footer h2 {
+    font-size: 38px;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .cricket-hero {
+    height: 350px;
+  }
+
+  .hero-overlay {
+    left: 5%;
+    right: 5%;
+    bottom: 55px;
+  }
+
+  .hero-overlay h1 {
+    font-size: 35px;
+  }
+
+  .hero-overlay p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .hero-overlay span {
+    font-size: 10px;
+  }
+
+  .slider-dots {
+    left: 5%;
+    bottom: 22px;
+  }
+
+  .slider-dots span {
+    width: 22px;
+  }
+
+
+  .cricket-intro,
+  .cricket-section {
+    padding: 60px 5%;
+  }
+
+  .intro-content h2 {
+    font-size: 32px;
+  }
+
+  .intro-content p {
+    font-size: 15px;
+  }
+
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .section-heading p {
+    font-size: 14px;
+  }
+
+
+  .empty-content {
+    min-height: 130px;
+  }
+
+
+  .cricket-footer {
+    padding: 75px 5%;
+  }
+
+  .cricket-footer h2 {
+    font-size: 31px;
+  }
+
+  .cricket-footer p {
+    font-size: 14px;
+  }
+}

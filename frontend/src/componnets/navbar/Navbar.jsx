@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 
 import {
@@ -10,22 +11,22 @@ import {
 } from "react-icons/fa";
 
 const sports = [
-  "🏅 Olympics",
-  "🏏 Cricket",
-  "⚽ Football",
-  "🏸 Badminton",
-  "🏑 Hockey",
-  "🏀 Basketball",
-  "🎾 Tennis",
-  "🏐 Volleyball",
-  "🤼 Wrestling",
-  "🥊 Boxing",
-  "🏃 Athletics",
-  "🏊 Swimming",
-  "🏹 Archery",
-  "🏎 Formula 1",
-  "🏍 MotoGP",
-  "🏏 Kabaddi",
+  { name: "Olympics", icon: "🏅", path: "/olympics" },
+  { name: "Cricket", icon: "🏏", path: "/cricket" },
+  { name: "Football", icon: "⚽", path: "/football" },
+  { name: "Badminton", icon: "🏸", path: "/badminton" },
+  { name: "Hockey", icon: "🏑", path: "/hockey" },
+  { name: "Basketball", icon: "🏀", path: "/basketball" },
+  { name: "Tennis", icon: "🎾", path: "/tennis" },
+  { name: "Volleyball", icon: "🏐", path: "/volleyball" },
+  { name: "Wrestling", icon: "🤼", path: "/wrestling" },
+  { name: "Boxing", icon: "🥊", path: "/boxing" },
+  { name: "Athletics", icon: "🏃", path: "/athletics" },
+  { name: "Swimming", icon: "🏊", path: "/swimming" },
+  { name: "Archery", icon: "🏹", path: "/archery" },
+  { name: "Formula 1", icon: "🏎", path: "/formula-1" },
+  { name: "MotoGP", icon: "🏍", path: "/motogp" },
+  { name: "Kabaddi", icon: "🤼", path: "/kabaddi" },
 ];
 
 function Navbar() {
@@ -40,24 +41,24 @@ function Navbar() {
 
           {/* LOGO */}
 
-          <div className="logo">
+          <Link to="/" className="logo">
             <FaTrophy className="logo-icon" />
 
             <div className="logo-text">
-              <h2>SPORTIGRAM</h2>
-              <span>Everything Sports</span>
+              <h2>AISI</h2>
+              <span>ALL INDIA SPORTS INFO</span>
             </div>
-          </div>
+          </Link>
 
           {/* DESKTOP MENU */}
 
           <nav className="desktop-menu">
-            <a href="/">Home</a>
-            <a href="/">Matches</a>
-            <a href="/">News</a>
-            <a href="/">Players</a>
-            <a href="/">Teams</a>
-            <a href="/">Rankings</a>
+            <Link to="/">Home</Link>
+            <Link to="/matches">Matches</Link>
+            <Link to="/news">News</Link>
+            <Link to="/players">Players</Link>
+            <Link to="/teams">Teams</Link>
+            <Link to="/rankings">Rankings</Link>
           </nav>
 
           {/* SEARCH */}
@@ -104,26 +105,60 @@ function Navbar() {
       {menuOpen && (
         <div className="mobile-menu">
 
-          <a href="/">🏠 Home</a>
+          <Link
+            to="/"
+            onClick={() => setMenuOpen(false)}
+          >
+            🏠 Home
+          </Link>
 
-          <a href="/">🏟 Matches</a>
+          <Link
+            to="/matches"
+            onClick={() => setMenuOpen(false)}
+          >
+            🏟 Matches
+          </Link>
 
-          <a href="/">📰 News</a>
+          <Link
+            to="/news"
+            onClick={() => setMenuOpen(false)}
+          >
+            📰 News
+          </Link>
 
-          <a href="/">👤 Players</a>
+          <Link
+            to="/players"
+            onClick={() => setMenuOpen(false)}
+          >
+            👤 Players
+          </Link>
 
-          <a href="/">🏆 Teams</a>
+          <Link
+            to="/teams"
+            onClick={() => setMenuOpen(false)}
+          >
+            🏆 Teams
+          </Link>
 
-          <a href="/">📊 Rankings</a>
+          <Link
+            to="/rankings"
+            onClick={() => setMenuOpen(false)}
+          >
+            📊 Rankings
+          </Link>
 
           <hr />
 
           <h3>Sports</h3>
 
           {sports.map((sport) => (
-            <a href="/" key={sport}>
-              {sport}
-            </a>
+            <Link
+              to={sport.path}
+              key={sport.path}
+              onClick={() => setMenuOpen(false)}
+            >
+              {sport.icon} {sport.name}
+            </Link>
           ))}
 
           <button className="mobile-login">
@@ -137,15 +172,14 @@ function Navbar() {
 
       <section className="sports-bar">
 
-        {sports.map((item) => (
-
-          <div
+        {sports.map((sport) => (
+          <Link
+            to={sport.path}
             className="sport-card"
-            key={item}
+            key={sport.path}
           >
-            {item}
-          </div>
-
+            {sport.icon} {sport.name}
+          </Link>
         ))}
 
       </section>

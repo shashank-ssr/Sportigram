@@ -1,0 +1,265 @@
+/* ===============================
+   SPORT PAGE
+================================ */
+
+.sport-page {
+  width: 100%;
+  min-height: 100vh;
+  color: inherit;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ===============================
+   HERO
+================================ */
+.sport-hero {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+}
+
+.sport-hero-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  display: block;
+}
+
+.sport-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.8)
+  );
+
+  pointer-events: none;
+}
+
+.sport-hero-content {
+  position: absolute;
+  z-index: 2;
+
+  left: 7%;
+  bottom: 75px;
+
+  max-width: 650px;
+}
+
+/* ===============================
+   SLIDER DOTS
+================================ */
+
+.slider-dots {
+  position: absolute;
+  z-index: 5;
+
+  left: 7%;
+  bottom: 30px;
+
+  display: flex;
+  gap: 8px;
+}
+
+.slider-dots span {
+  width: 28px;
+  height: 3px;
+
+  border-radius: 10px;
+
+  border: 1px solid currentColor;
+}
+
+.slider-dots .active {
+  background: currentColor;
+}
+
+
+/* ===============================
+   INTRO
+================================ */
+
+.sport-intro {
+  padding: 90px 8%;
+}
+
+.sport-intro h2 {
+  margin: 15px 0 25px;
+
+  font-size: 46px;
+  line-height: 1.1;
+}
+
+.sport-intro p {
+  max-width: 750px;
+
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+
+/* ===============================
+   SECTIONS
+================================ */
+
+.sport-section {
+  padding: 80px 8%;
+}
+
+.section-heading {
+  max-width: 750px;
+  margin-bottom: 40px;
+}
+
+.section-heading h2 {
+  margin: 12px 0;
+
+  font-size: 40px;
+}
+
+.section-heading p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+
+/* ===============================
+   BACKEND PLACEHOLDER
+================================ */
+
+.empty-content {
+  width: 100%;
+  min-height: 170px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px dashed currentColor;
+  border-radius: 10px;
+
+  opacity: 0.4;
+
+  font-size: 14px;
+}
+
+
+/* ===============================
+   FOOTER
+================================ */
+
+.sport-footer {
+  padding: 100px 8%;
+}
+
+.sport-footer h2 {
+  margin: 15px 0 20px;
+
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.sport-footer p {
+  max-width: 600px;
+
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+
+/* ===============================
+   TABLET
+================================ */
+
+@media (max-width: 900px) {
+
+  .sport-hero {
+    height: 380px;
+  }
+
+  .sport-hero-content {
+    left: 6%;
+    right: 6%;
+  }
+
+  .sport-hero-content h1 {
+    font-size: 44px;
+  }
+
+  .sport-intro,
+  .sport-section,
+  .sport-footer {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .sport-intro h2 {
+    font-size: 40px;
+  }
+
+  .section-heading h2 {
+    font-size: 36px;
+  }
+}
+
+
+/* ===============================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+  .sport-hero {
+    height: 330px;
+  }
+
+  .sport-hero-content {
+    left: 5%;
+    right: 5%;
+    bottom: 55px;
+  }
+
+  .sport-hero-content h1 {
+    font-size: 35px;
+  }
+
+  .sport-hero-content p {
+    font-size: 14px;
+  }
+
+  .slider-dots {
+    left: 5%;
+    bottom: 22px;
+  }
+
+  .sport-intro,
+  .sport-section,
+  .sport-footer {
+    padding: 60px 5%;
+  }
+
+  .sport-intro h2 {
+    font-size: 32px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .empty-content {
+    min-height: 130px;
+  }
+
+  .sport-footer h2 {
+    font-size: 31px;
+  }
+}
