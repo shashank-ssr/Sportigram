@@ -1,0 +1,161 @@
+.football {
+  min-height: 100vh;
+  padding: 35px;
+  background: #0f1117;
+  color: #f5f7fa;
+}
+
+.football h1 {
+  margin: 0 0 30px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #f5f7fa;
+}
+
+.football section {
+  margin-bottom: 25px;
+  padding: 25px;
+  background: #1b202b;
+  border: 1px solid #2d3545;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 17, 23, 0.18);
+}
+
+.football section h2 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+  border-left: 3px solid #3b82f6;
+  padding-left: 10px;
+}
+
+.football input,
+.football textarea,
+.football select {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 15px;
+  padding: 12px 14px;
+  background: #111620;
+  color: #f5f7fa;
+  border: 1px solid #30394a;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.football input::placeholder,
+.football textarea::placeholder {
+  color: #687386;
+}
+
+.football input:focus,
+.football textarea:focus,
+.football select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.12);
+}
+
+.football textarea {
+  min-height: 110px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.football input[type="file"] {
+  padding: 9px;
+  background: #151922;
+  color: #a7afbf;
+  cursor: pointer;
+}
+
+.football input[type="file"]::file-selector-button {
+  background: #202938;
+  color: #dbeafe;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.football section button {
+  padding: 10px 16px;
+  background: #202938;
+  color: #dbeafe;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.football section button:hover {
+  background: #26364f;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.football .save-btn {
+  display: block;
+  margin: 10px 0 30px auto;
+  padding: 13px 24px;
+  background: #3b82f6;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.22);
+  transition: 0.2s ease;
+}
+
+.football .save-btn:hover {
+  background: #2563eb;
+}
+
+@media (max-width: 800px) {
+  .football {
+    padding: 25px;
+  }
+
+  .football h1 {
+    font-size: 26px;
+  }
+
+  .football section {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  .football {
+    padding: 15px;
+  }
+
+  .football h1 {
+    font-size: 23px;
+    margin-bottom: 20px;
+  }
+
+  .football section {
+    padding: 17px;
+    margin-bottom: 18px;
+  }
+
+  .football section h2 {
+    font-size: 18px;
+  }
+
+  .football input,
+  .football textarea {
+    font-size: 13px;
+  }
+
+  .football .save-btn {
+    width: 100%;
+    margin: 5px 0 20px;
+  }
+}

@@ -1,0 +1,521 @@
+* {
+  box-sizing: border-box;
+}
+
+.admin-home {
+  min-height: 100vh;
+  padding: 32px;
+  background: #070707;
+  color: #fff;
+}
+
+/* Header */
+
+.dashboard-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: #777;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.header-text {
+  max-width: 650px;
+  margin: 9px 0 0;
+  color: #8c8c8c;
+  line-height: 1.6;
+}
+
+.date-card {
+  min-width: 190px;
+  padding: 15px 18px;
+  background: #111;
+  border: 1px solid #242424;
+  border-radius: 10px;
+}
+
+.date-card span {
+  display: block;
+  margin-bottom: 5px;
+  color: #777;
+  font-size: 11px;
+}
+
+.date-card strong {
+  font-size: 13px;
+}
+
+/* Hero */
+
+.dashboard-hero {
+  position: relative;
+  min-height: 310px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin-bottom: 24px;
+  border: 1px solid #272727;
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .96) 0%, rgba(0, 0, 0, .76) 48%, rgba(0, 0, 0, .28) 100%),
+    url("/images/admin/sports-dashboard.jpg") center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 650px;
+  padding: 42px;
+}
+
+.hero-content > p {
+  margin: 0 0 10px;
+  color: #aaa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero-content h2 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.08;
+}
+
+.hero-content > span {
+  display: block;
+  margin-top: 14px;
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 11px 17px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.primary-btn {
+  background: #fff;
+  color: #000;
+}
+
+.secondary-btn {
+  color: #fff;
+  border: 1px solid #555;
+  background: rgba(0, 0, 0, .45);
+}
+
+/* Stats */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 38px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 19px;
+  background: #111;
+  border: 1px solid #242424;
+  border-radius: 10px;
+}
+
+.stat-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #1b1b1b;
+  font-size: 20px;
+}
+
+.stat-card strong {
+  font-size: 24px;
+}
+
+.stat-card p {
+  margin: 3px 0 0;
+  color: #777;
+  font-size: 12px;
+}
+
+/* Sections */
+
+.section-block {
+  margin-bottom: 38px;
+}
+
+.section-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 17px;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.section-title > span {
+  color: #777;
+  font-size: 12px;
+}
+
+/* Sports */
+
+.sports-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.sport-card {
+  overflow: hidden;
+  background: #111;
+  border: 1px solid #242424;
+  border-radius: 10px;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.sport-card:hover {
+  transform: translateY(-4px);
+  border-color: #444;
+}
+
+.sport-image {
+  position: relative;
+  height: 145px;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.sport-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, rgba(0, 0, 0, .72));
+}
+
+.sport-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.sport-image > span {
+  position: absolute;
+  z-index: 1;
+  left: 13px;
+  bottom: 10px;
+  font-size: 22px;
+}
+
+.sport-card-body {
+  padding: 15px;
+}
+
+.sport-card-body h3 {
+  margin: 0 0 11px;
+  font-size: 17px;
+}
+
+.sport-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sport-stats span {
+  padding: 5px 7px;
+  color: #999;
+  background: #191919;
+  border-radius: 5px;
+  font-size: 9px;
+}
+
+.manage-link {
+  display: block;
+  margin-top: 14px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Lower Content */
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.activity-card,
+.quick-card {
+  padding: 22px;
+  background: #111;
+  border: 1px solid #242424;
+  border-radius: 10px;
+}
+
+.section-title.compact {
+  margin-bottom: 8px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #202020;
+}
+
+.activity-item:last-child {
+  border-bottom: 0;
+}
+
+.activity-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  background: #1a1a1a;
+  border-radius: 7px;
+}
+
+.activity-item div {
+  flex: 1;
+}
+
+.activity-item strong,
+.activity-item small {
+  display: block;
+}
+
+.activity-item strong {
+  font-size: 12px;
+}
+
+.activity-item small {
+  margin-top: 4px;
+  color: #777;
+  font-size: 10px;
+}
+
+.activity-item time {
+  color: #666;
+  font-size: 10px;
+}
+
+.quick-card h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.quick-card > p:not(.eyebrow) {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.quick-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.quick-actions a {
+  padding: 11px 12px;
+  color: #bbb;
+  text-decoration: none;
+  background: #181818;
+  border: 1px solid #252525;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.quick-actions a:hover {
+  color: #fff;
+  border-color: #444;
+}
+
+/* Info */
+
+.info-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 25px;
+  margin-bottom: 30px;
+  background: #111;
+  border: 1px solid #242424;
+  border-radius: 10px;
+}
+
+.info-banner h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.info-banner p:last-child {
+  max-width: 700px;
+  margin-bottom: 0;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.info-icon {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  background: #1a1a1a;
+  border-radius: 12px;
+  font-size: 32px;
+}
+
+/* Footer */
+
+.admin-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 22px;
+  border-top: 1px solid #202020;
+  color: #666;
+  font-size: 10px;
+}
+
+.admin-footer strong {
+  color: #aaa;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .admin-home {
+    padding: 25px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sports-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 750px) {
+  .admin-home {
+    padding: 16px;
+  }
+
+  .dashboard-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dashboard-header h1 {
+    font-size: 25px;
+  }
+
+  .date-card {
+    min-width: 0;
+  }
+
+  .dashboard-hero {
+    min-height: 350px;
+  }
+
+  .hero-content {
+    padding: 25px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    text-align: center;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sports-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-banner {
+    align-items: flex-start;
+  }
+
+  .admin-footer {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 450px) {
+  .stats-grid,
+  .sports-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-hero {
+    min-height: 390px;
+  }
+
+  .hero-content h2 {
+    font-size: 30px;
+  }
+
+  .sport-image {
+    height: 170px;
+  }
+
+  .info-icon {
+    display: none;
+  }
+}
