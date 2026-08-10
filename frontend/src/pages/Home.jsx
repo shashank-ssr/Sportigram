@@ -1,26 +1,7 @@
+import { Link } from "react-router-dom";
+import "./Home.css";
 
-import Hero from "../componnets/hero/Hero";
-import Slider from "../componnets/slider/Slider";
-
-function Home() {
-  return (
-    <>
-    
-      <Hero />
-      <Slider />
-
-      <h1
-        style={{
-          textAlign: "center",
-          marginTop: "80px",
-          color: "white"
-        }}
-      >
-        Welcome to Sportigram
-      </h1>
-
-    </>
-  );
-}
-
+const sports=[['Cricket','🏏','/cricket'],['Football','⚽','/football'],['Badminton','🏸','/badminton'],['Hockey','🏑','/hockey'],['Athletics','🏃','/athletics'],['Kabaddi','🤼','/kabaddi']];
+const highlights=[['16','Sports covered'],['100+','Future athlete profiles'],['50+','Competitions to follow'],['1','India-focused portal']];
+function Home(){return <main className="home-page"><section className="home-hero"><div><p>ALL SPORTS INDIA INFO</p><h1>All Sports<br/><em>India</em></h1><span>Your complete source for sports information, athletes, teams, competitions and achievements.</span><nav><Link to="/cricket">Explore sports <b>→</b></Link><Link to="/olympics">India at Olympics</Link></nav></div><aside><span>INDIA’S SPORTING STORY</span><strong>One platform. Every passion.</strong><small>Built for fans, athletes and the future of Indian sport.</small></aside></section><section className="home-section"><header><p>EXPLORE SPORTS</p><h2>Find your game</h2><span>Follow the sports that move India.</span></header><div className="home-sports-grid">{sports.map(([name,icon,path])=><Link to={path} key={name}><i>{icon}</i><strong>{name}</strong><b>Explore <em>→</em></b></Link>)}</div></section><section className="home-feature"><div><p>FEATURED</p><h2>Sports information, thoughtfully organised.</h2><span>Every sport has a dedicated place for its people, competitions, milestones and history—ready to grow as new information arrives.</span><Link to="/athletics">Discover Indian athletes <b>→</b></Link></div><div className="home-feature__stats">{highlights.map(([number,label])=><article key={label}><strong>{number}</strong><span>{label}</span></article>)}</div></section><section className="home-section"><header><p>WHY ALL SPORTS INDIA</p><h2>A clearer view of Indian sport</h2></header><div className="home-values"><article><b>01</b><h3>One trusted place</h3><p>Explore sports, teams, athletes and events without jumping between scattered sources.</p></article><article><b>02</b><h3>Made for every fan</h3><p>From iconic national teams to rising disciplines, every sporting passion belongs here.</p></article><article><b>03</b><h3>Ready for what’s next</h3><p>Our information-first structure is built to bring fresh sporting data to every category.</p></article></div></section><footer className="public-footer"><div><strong>ALL SPORTS INDIA</strong><span>All Sports India Info</span><p>India’s home for sport, stories and achievement.</p></div><div><b>SPORTS</b><Link to="/cricket">Cricket</Link><Link to="/football">Football</Link><Link to="/olympics">Olympics</Link></div><div><b>QUICK LINKS</b><Link to="/">Home</Link><Link to="/athletics">Athletes</Link><Link to="/kabaddi">Indian sports</Link></div><small>© 2026 All Sports India Info. Built for Indian sport.</small></footer></main>}
 export default Home;
