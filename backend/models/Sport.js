@@ -32,6 +32,27 @@ const sportSchema = new mongoose.Schema(
       default: "",
     },
 
+    // ADD THIS
+    sportData: {
+      governingBody: {
+        type: String,
+        default: "",
+        trim: true,
+      },
+
+      internationalGoverningBody: {
+        type: String,
+        default: "",
+        trim: true,
+      },
+
+      origin: {
+        type: String,
+        default: "",
+        trim: true,
+      },
+    },
+
     isActive: {
       type: Boolean,
       default: true,

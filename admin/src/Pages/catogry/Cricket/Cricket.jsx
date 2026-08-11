@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import api from "../../../services/api";
 import "./Cricket.css";
@@ -18,6 +19,7 @@ function Cricket() {
   });
 
   const [sportLoading, setSportLoading] = useState(false);
+  const [sportLoadingInitial, setSportLoadingInitial] = useState(true);
 
   // =========================================================
   // PLAYER
@@ -51,7 +53,7 @@ function Cricket() {
   const [teamLoading, setTeamLoading] = useState(false);
 
   // =========================================================
-  // LEAGUE / TOURNAMENT
+  // COMPETITION
   // =========================================================
 
   const [competition, setCompetition] = useState({
@@ -121,7 +123,57 @@ function Cricket() {
   const [recordLoading, setRecordLoading] = useState(false);
 
   // =========================================================
-  // LOAD CRICKET INFORMATION
+  // HELPERS
+  // =========================================================
+
+  const getResponseData = (response) => {
+    if (!response) return null;
+
+    // Handles:
+    // { _id: ... }
+    // { data: { _id: ... } }
+    // { success: true, data: { _id: ... } }
+    // { success: true, sport: { _id: ... } }
+
+    if (response.data?.data) {
+      return response.data.data;
+    }
+
+    if (response.data?.sport) {
+      return response.data.sport;
+    }
+
+    return response.data;
+  };
+
+  const getArrayData = (response) => {
+    if (!response?.data) return [];
+
+    if (Array.isArray(response.data)) {
+      return response.data;
+    }
+
+    if (Array.isArray(response.data.data)) {
+      return response.data.data;
+    }
+
+    if (Array.isArray(response.data.sports)) {
+      return response.data.sports;
+    }
+
+    return [];
+  };
+
+  const getErrorMessage = (error, fallback) => {
+    return (
+      error?.response?.data?.message ||
+      error?.response?.data?.error ||
+      fallback
+    );
+  };
+
+  // =========================================================
+  // LOAD CRICKET
   // =========================================================
 
   useEffect(() => {
@@ -129,27 +181,99 @@ function Cricket() {
   }, []);
 
   const loadCricket = async () => {
+    setSportLoadingInitial(true);
+
     try {
-      const response = await api.get("/sports/cricket");
+      let cricket = null;
 
-      const data = response.data;
+      // -------------------------------------------------------
+      // 1. Try the direct cricket endpoint
+      // -------------------------------------------------------
 
-      setSportId(data._id);
+      try {
+        const response = await api.get("/sports/cricket");
 
-      setSport({
-        name: data.name || "Cricket",
-        governingBody:
-          data.sportData?.governingBody || "",
-        internationalGoverningBody:
-          data.sportData?.internationalGoverningBody || "",
-        origin:
-          data.sportData?.origin || "",
-        description:
-          data.description || "",
-      });
+        cricket = getResponseData(response);
+      } catch (directError) {
+        console.log(
+          "GET /sports/cricket unavailable. Trying /sports..."
+        );
+
+        // -----------------------------------------------------
+        // 2. Fallback to GET /sports
+        // -----------------------------------------------------
+
+        try {
+          const response = await api.get("/sports");
+
+          const sports = getArrayData(response);
+
+          cricket = sports.find(
+            (item) =>
+              item?.slug?.toLowerCase() === "cricket" ||
+              item?.name?.toLowerCase() === "cricket"
+          );
+        } catch (listError) {
+          console.error(
+            "Unable to load sports list:",
+            listError
+          );
+        }
+      }
+
+      // -------------------------------------------------------
+      // 3. Cricket exists
+      // -------------------------------------------------------
+
+      if (cricket?._id) {
+        setSportId(cricket._id);
+
+        setSport({
+          name: cricket.name || "Cricket",
+
+          governingBody:
+            cricket.sportData?.governingBody || "",
+
+          internationalGoverningBody:
+            cricket.sportData?.internationalGoverningBody || "",
+
+          origin:
+            cricket.sportData?.origin || "",
+
+          description:
+            cricket.description || "",
+        });
+
+        console.log(
+          "Cricket loaded successfully:",
+          cricket._id
+        );
+      } else {
+        // -----------------------------------------------------
+        // 4. Cricket does not exist yet.
+        // -----------------------------------------------------
+
+        console.log(
+          "Cricket information has not been created yet."
+        );
+
+        setSportId(null);
+
+        setSport({
+          name: "Cricket",
+          governingBody: "",
+          internationalGoverningBody: "",
+          origin: "",
+          description: "",
+        });
+      }
     } catch (error) {
-      // Cricket may not exist yet.
-      console.log("Cricket information not created yet.");
+      console.error(
+        "Load cricket error:",
+        error
+      );
+    } finally {
+      setSportLoadingInitial(false);
     }
   };
 
@@ -171,55 +295,117 @@ function Cricket() {
   // =========================================================
 
   const saveSport = async () => {
-    try {
-      if (!sport.name.trim()) {
-        alert("Sport name is required.");
-        return;
-      }
+    if (!sport.name.trim()) {
+      alert("Sport name is required.");
+      return;
+    }
 
+    try {
       setSportLoading(true);
 
       const data = {
-        name: sport.name,
+        name: sport.name.trim(),
+
         slug: sport.name
           .toLowerCase()
           .trim()
           .replace(/\s+/g, "-"),
 
-        description: sport.description,
+        description: sport.description.trim(),
 
         sportData: {
-          governingBody: sport.governingBody,
+          governingBody:
+            sport.governingBody.trim(),
+
           internationalGoverningBody:
-            sport.internationalGoverningBody,
-          origin: sport.origin,
+            sport.internationalGoverningBody.trim(),
+
+          origin: sport.origin.trim(),
         },
       };
 
       let response;
 
-      // If Cricket already exists, update it.
+      // -------------------------------------------------------
+      // EXISTING SPORT
+      // -------------------------------------------------------
+
       if (sportId) {
-        response = await api.put(
-          `/sports/${sportId}`,
-          data
-        );
-      } else {
+        try {
+          response = await api.put(
+            `/sports/${sportId}`,
+            data
+          );
+        } catch (updateError) {
+          // If backend does not have PUT /sports/:id,
+          // do not silently create a duplicate.
+          console.error(
+            "Sport update endpoint failed:",
+            updateError
+          );
+
+          if (updateError.response?.status === 404) {
+            alert(
+              "Cricket already exists, but the backend does not provide the update endpoint /sports/:id. Please check your backend sports routes."
+            );
+            return;
+          }
+
+          throw updateError;
+        }
+      }
+
+      // -------------------------------------------------------
+      // NEW SPORT
+      // -------------------------------------------------------
+
+      else {
         response = await api.post(
           "/sports",
           data
         );
       }
 
-      setSportId(response.data._id);
+      const savedSport = getResponseData(response);
 
-      alert("Cricket information saved successfully!");
-    } catch (error) {
-      console.error("Save sport error:", error);
+      const savedSportId =
+        savedSport?._id ||
+        savedSport?.id;
+
+      if (!savedSportId) {
+        console.error(
+          "Unexpected save response:",
+          response.data
+        );
+
+        alert(
+          "Sport was processed, but the backend did not return a sport ID."
+        );
+
+        return;
+      }
+
+      setSportId(savedSportId);
 
       alert(
-        error.response?.data?.message ||
+        "Cricket information saved successfully!"
+      );
+
+      console.log(
+        "Cricket saved with ID:",
+        savedSportId
+      );
+    } catch (error) {
+      console.error(
+        "Save sport error:",
+        error
+      );
+
+      alert(
+        getErrorMessage(
+          error,
           "Failed to save cricket information."
+        )
       );
     } finally {
       setSportLoading(false);
@@ -235,7 +421,9 @@ function Cricket() {
 
     setPlayer((prev) => ({
       ...prev,
-      [name]: files ? files[0] : value,
+      [name]: files
+        ? files[0]
+        : value,
     }));
   };
 
@@ -244,39 +432,45 @@ function Cricket() {
   // =========================================================
 
   const addPlayer = async () => {
+    if (!sportId) {
+      alert(
+        "Please save Cricket information first."
+      );
+      return;
+    }
+
+    if (
+      !player.name.trim() ||
+      !player.country.trim() ||
+      !player.role
+    ) {
+      alert(
+        "Please enter player name, country and role."
+      );
+      return;
+    }
+
     try {
-      if (!sportId) {
-        alert(
-          "Please save Cricket information first."
-        );
-        return;
-      }
-
-      if (
-        !player.name.trim() ||
-        !player.country.trim() ||
-        !player.role
-      ) {
-        alert(
-          "Please enter player name, country and role."
-        );
-        return;
-      }
-
       setPlayerLoading(true);
 
       const data = {
         sport: sportId,
 
-        name: player.name,
-        country: player.country,
+        name: player.name.trim(),
+
+        country: player.country.trim(),
+
         role: player.role,
 
-        biography: player.biography,
+        biography:
+          player.biography.trim(),
 
         sportData: {
-          battingStyle: player.battingStyle,
-          bowlingStyle: player.bowlingStyle,
+          battingStyle:
+            player.battingStyle.trim(),
+
+          bowlingStyle:
+            player.bowlingStyle.trim(),
         },
       };
 
@@ -304,11 +498,16 @@ function Cricket() {
         biography: "",
       });
     } catch (error) {
-      console.error("Add player error:", error);
+      console.error(
+        "Add player error:",
+        error
+      );
 
       alert(
-        error.response?.data?.message ||
+        getErrorMessage(
+          error,
           "Failed to add player."
+        )
       );
     } finally {
       setPlayerLoading(false);
@@ -324,7 +523,9 @@ function Cricket() {
 
     setTeam((prev) => ({
       ...prev,
-      [name]: files ? files[0] : value,
+      [name]: files
+        ? files[0]
+        : value,
     }));
   };
 
@@ -333,34 +534,37 @@ function Cricket() {
   // =========================================================
 
   const addTeam = async () => {
+    if (!sportId) {
+      alert(
+        "Please save Cricket information first."
+      );
+      return;
+    }
+
+    if (!team.name.trim()) {
+      alert("Team name is required.");
+      return;
+    }
+
     try {
-      if (!sportId) {
-        alert(
-          "Please save Cricket information first."
-        );
-        return;
-      }
-
-      if (!team.name.trim()) {
-        alert("Team name is required.");
-        return;
-      }
-
       setTeamLoading(true);
 
       const data = {
         sport: sportId,
 
-        name: team.name,
-        country: team.country,
+        name: team.name.trim(),
+
+        country: team.country.trim(),
 
         founded: team.founded
           ? Number(team.founded)
           : undefined,
 
-        homeGround: team.homeGround,
+        homeGround:
+          team.homeGround.trim(),
 
-        description: team.description,
+        description:
+          team.description.trim(),
       };
 
       const response = await api.post(
@@ -386,11 +590,16 @@ function Cricket() {
         description: "",
       });
     } catch (error) {
-      console.error("Add team error:", error);
+      console.error(
+        "Add team error:",
+        error
+      );
 
       alert(
-        error.response?.data?.message ||
+        getErrorMessage(
+          error,
           "Failed to add team."
+        )
       );
     } finally {
       setTeamLoading(false);
@@ -415,37 +624,41 @@ function Cricket() {
   // =========================================================
 
   const addCompetition = async () => {
+    if (!sportId) {
+      alert(
+        "Please save Cricket information first."
+      );
+      return;
+    }
+
+    if (!competition.name.trim()) {
+      alert(
+        "League / Tournament name is required."
+      );
+      return;
+    }
+
     try {
-      if (!sportId) {
-        alert(
-          "Please save Cricket information first."
-        );
-        return;
-      }
-
-      if (!competition.name.trim()) {
-        alert(
-          "League / Tournament name is required."
-        );
-        return;
-      }
-
       setCompetitionLoading(true);
 
       const data = {
         sport: sportId,
 
-        name: competition.name,
-        country: competition.country,
+        name:
+          competition.name.trim(),
+
+        country:
+          competition.country.trim(),
 
         founded: competition.founded
           ? Number(competition.founded)
           : undefined,
 
-        format: competition.format,
+        format:
+          competition.format.trim(),
 
         description:
-          competition.description,
+          competition.description.trim(),
       };
 
       const response = await api.post(
@@ -476,8 +689,10 @@ function Cricket() {
       );
 
       alert(
-        error.response?.data?.message ||
+        getErrorMessage(
+          error,
           "Failed to add competition."
+        )
       );
     } finally {
       setCompetitionLoading(false);
@@ -493,7 +708,9 @@ function Cricket() {
 
     setAcademy((prev) => ({
       ...prev,
-      [name]: files ? files[0] : value,
+      [name]: files
+        ? files[0]
+        : value,
     }));
   };
 
@@ -502,33 +719,39 @@ function Cricket() {
   // =========================================================
 
   const addAcademy = async () => {
+    if (!sportId) {
+      alert(
+        "Please save Cricket information first."
+      );
+      return;
+    }
+
+    if (!academy.name.trim()) {
+      alert("Academy name is required.");
+      return;
+    }
+
     try {
-      if (!sportId) {
-        alert(
-          "Please save Cricket information first."
-        );
-        return;
-      }
-
-      if (!academy.name.trim()) {
-        alert("Academy name is required.");
-        return;
-      }
-
       setAcademyLoading(true);
 
       const data = {
         sport: sportId,
 
-        name: academy.name,
-        city: academy.city,
-        country: academy.country,
+        name:
+          academy.name.trim(),
+
+        city:
+          academy.city.trim(),
+
+        country:
+          academy.country.trim(),
 
         founded: academy.founded
           ? Number(academy.founded)
           : undefined,
 
-        description: academy.description,
+        description:
+          academy.description.trim(),
       };
 
       const response = await api.post(
@@ -560,8 +783,10 @@ function Cricket() {
       );
 
       alert(
-        error.response?.data?.message ||
+        getErrorMessage(
+          error,
           "Failed to add academy."
+        )
       );
     } finally {
       setAcademyLoading(false);
@@ -586,35 +811,38 @@ function Cricket() {
   // =========================================================
 
   const addAchievement = async () => {
+    if (!sportId) {
+      alert(
+        "Please save Cricket information first."
+      );
+      return;
+    }
+
+    if (!achievement.title.trim()) {
+      alert(
+        "Achievement title is required."
+      );
+      return;
+    }
+
     try {
-      if (!sportId) {
-        alert(
-          "Please save Cricket information first."
-        );
-        return;
-      }
-
-      if (!achievement.title.trim()) {
-        alert("Achievement title is required.");
-        return;
-      }
-
       setAchievementLoading(true);
 
       const data = {
         sport: sportId,
 
-        title: achievement.title,
+        title:
+          achievement.title.trim(),
 
         year: achievement.year
           ? Number(achievement.year)
           : undefined,
 
         teamOrPlayer:
-          achievement.teamOrPlayer,
+          achievement.teamOrPlayer.trim(),
 
         description:
-          achievement.description,
+          achievement.description.trim(),
       };
 
       const response = await api.post(
@@ -627,7 +855,9 @@ function Cricket() {
         response.data
       );
 
-      alert("Achievement added successfully!");
+      alert(
+        "Achievement added successfully!"
+      );
 
       setAchievement({
         title: "",
@@ -642,8 +872,10 @@ function Cricket() {
       );
 
       alert(
-        error.response?.data?.message ||
+        getErrorMessage(
+          error,
           "Failed to add achievement."
+        )
       );
     } finally {
       setAchievementLoading(false);
@@ -668,33 +900,38 @@ function Cricket() {
   // =========================================================
 
   const addHistory = async () => {
+    if (!sportId) {
+      alert(
+        "Please save Cricket information first."
+      );
+      return;
+    }
+
+    if (
+      !history.period.trim() ||
+      !history.title.trim() ||
+      !history.details.trim()
+    ) {
+      alert(
+        "Please complete the history information."
+      );
+      return;
+    }
+
     try {
-      if (!sportId) {
-        alert(
-          "Please save Cricket information first."
-        );
-        return;
-      }
-
-      if (
-        !history.period.trim() ||
-        !history.title.trim() ||
-        !history.details.trim()
-      ) {
-        alert(
-          "Please complete the history information."
-        );
-        return;
-      }
-
       setHistoryLoading(true);
 
       const data = {
         sport: sportId,
 
-        period: history.period,
-        title: history.title,
-        details: history.details,
+        period:
+          history.period.trim(),
+
+        title:
+          history.title.trim(),
+
+        details:
+          history.details.trim(),
       };
 
       const response = await api.post(
@@ -723,8 +960,10 @@ function Cricket() {
       );
 
       alert(
-        error.response?.data?.message ||
+        getErrorMessage(
+          error,
           "Failed to add history."
+        )
       );
     } finally {
       setHistoryLoading(false);
@@ -749,36 +988,38 @@ function Cricket() {
   // =========================================================
 
   const addRecord = async () => {
+    if (!sportId) {
+      alert(
+        "Please save Cricket information first."
+      );
+      return;
+    }
+
+    if (
+      !record.title.trim() ||
+      !record.recordHolder.trim() ||
+      !record.value.trim()
+    ) {
+      alert(
+        "Please complete the record information."
+      );
+      return;
+    }
+
     try {
-      if (!sportId) {
-        alert(
-          "Please save Cricket information first."
-        );
-        return;
-      }
-
-      if (
-        !record.title.trim() ||
-        !record.recordHolder.trim() ||
-        !record.value.trim()
-      ) {
-        alert(
-          "Please complete the record information."
-        );
-        return;
-      }
-
       setRecordLoading(true);
 
       const data = {
         sport: sportId,
 
-        title: record.title,
+        title:
+          record.title.trim(),
 
         recordHolder:
-          record.recordHolder,
+          record.recordHolder.trim(),
 
-        value: record.value,
+        value:
+          record.value.trim(),
 
         year: record.year
           ? Number(record.year)
@@ -795,7 +1036,9 @@ function Cricket() {
         response.data
       );
 
-      alert("Record added successfully!");
+      alert(
+        "Record added successfully!"
+      );
 
       setRecord({
         title: "",
@@ -810,13 +1053,32 @@ function Cricket() {
       );
 
       alert(
-        error.response?.data?.message ||
+        getErrorMessage(
+          error,
           "Failed to add record."
+        )
       );
     } finally {
       setRecordLoading(false);
     }
   };
+
+  // =========================================================
+  // INITIAL LOADING
+  // =========================================================
+
+  if (sportLoadingInitial) {
+    return (
+      <div className="cricket-admin">
+        <div className="admin-header">
+          <h1>Cricket Management</h1>
+          <p>
+            Loading cricket information...
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   // =========================================================
   // JSX
@@ -827,7 +1089,16 @@ function Cricket() {
 
       <div className="admin-header">
         <h1>Cricket Management</h1>
-        <p>Add and manage cricket information.</p>
+
+        <p>
+          Add and manage cricket information.
+        </p>
+
+        {sportId && (
+          <small>
+            Cricket Sport ID: {sportId}
+          </small>
+        )}
       </div>
 
       {/* =====================================================
@@ -835,6 +1106,7 @@ function Cricket() {
       ===================================================== */}
 
       <section className="form-section">
+
         <h2>Basic Information</h2>
 
         <div className="form-grid">
@@ -859,7 +1131,7 @@ function Cricket() {
               name="governingBody"
               value={sport.governingBody}
               onChange={handleSportChange}
-              placeholder="Enter governing body"
+              placeholder="BCCI"
             />
           </div>
 
@@ -875,7 +1147,7 @@ function Cricket() {
                 sport.internationalGoverningBody
               }
               onChange={handleSportChange}
-              placeholder="Enter international body"
+              placeholder="International governing body"
             />
           </div>
 
@@ -894,6 +1166,7 @@ function Cricket() {
         </div>
 
         <div className="form-group">
+
           <label>Description</label>
 
           <textarea
@@ -902,6 +1175,7 @@ function Cricket() {
             onChange={handleSportChange}
             placeholder="Enter cricket description"
           />
+
         </div>
 
         <button
@@ -911,8 +1185,11 @@ function Cricket() {
         >
           {sportLoading
             ? "Saving..."
-            : "Save Cricket Information"}
+            : sportId
+              ? "Update Cricket Information"
+              : "Save Cricket Information"}
         </button>
+
       </section>
 
       {/* =====================================================
@@ -1010,12 +1287,14 @@ function Cricket() {
               type="file"
               name="profileImage"
               onChange={handlePlayerChange}
+              accept="image/*"
             />
           </div>
 
         </div>
 
         <div className="form-group">
+
           <label>Player Biography</label>
 
           <textarea
@@ -1024,12 +1303,13 @@ function Cricket() {
             onChange={handlePlayerChange}
             placeholder="Enter player biography"
           />
+
         </div>
 
         <button
           className="add-btn"
           onClick={addPlayer}
-          disabled={playerLoading}
+          disabled={playerLoading || !sportId}
         >
           {playerLoading
             ? "Adding Player..."
@@ -1103,12 +1383,14 @@ function Cricket() {
               type="file"
               name="logo"
               onChange={handleTeamChange}
+              accept="image/*"
             />
           </div>
 
         </div>
 
         <div className="form-group">
+
           <label>Team Description</label>
 
           <textarea
@@ -1117,12 +1399,13 @@ function Cricket() {
             onChange={handleTeamChange}
             placeholder="Enter team description"
           />
+
         </div>
 
         <button
           className="add-btn"
           onClick={addTeam}
-          disabled={teamLoading}
+          disabled={teamLoading || !sportId}
         >
           {teamLoading
             ? "Adding Team..."
@@ -1132,7 +1415,7 @@ function Cricket() {
       </section>
 
       {/* =====================================================
-          LEAGUES
+          LEAGUES / TOURNAMENTS
       ===================================================== */}
 
       <section className="form-section">
@@ -1194,6 +1477,7 @@ function Cricket() {
         </div>
 
         <div className="form-group">
+
           <label>Description</label>
 
           <textarea
@@ -1202,12 +1486,15 @@ function Cricket() {
             onChange={handleCompetitionChange}
             placeholder="Enter tournament description"
           />
+
         </div>
 
         <button
           className="add-btn"
           onClick={addCompetition}
-          disabled={competitionLoading}
+          disabled={
+            competitionLoading || !sportId
+          }
         >
           {competitionLoading
             ? "Adding League..."
@@ -1281,12 +1568,14 @@ function Cricket() {
               type="file"
               name="image"
               onChange={handleAcademyChange}
+              accept="image/*"
             />
           </div>
 
         </div>
 
         <div className="form-group">
+
           <label>Description</label>
 
           <textarea
@@ -1295,12 +1584,15 @@ function Cricket() {
             onChange={handleAcademyChange}
             placeholder="Enter academy description"
           />
+
         </div>
 
         <button
           className="add-btn"
           onClick={addAcademy}
-          disabled={academyLoading}
+          disabled={
+            academyLoading || !sportId
+          }
         >
           {academyLoading
             ? "Adding Academy..."
@@ -1358,6 +1650,7 @@ function Cricket() {
         </div>
 
         <div className="form-group">
+
           <label>Description</label>
 
           <textarea
@@ -1366,12 +1659,15 @@ function Cricket() {
             onChange={handleAchievementChange}
             placeholder="Enter achievement details"
           />
+
         </div>
 
         <button
           className="add-btn"
           onClick={addAchievement}
-          disabled={achievementLoading}
+          disabled={
+            achievementLoading || !sportId
+          }
         >
           {achievementLoading
             ? "Adding Achievement..."
@@ -1417,6 +1713,7 @@ function Cricket() {
         </div>
 
         <div className="form-group">
+
           <label>History Details</label>
 
           <textarea
@@ -1425,12 +1722,15 @@ function Cricket() {
             onChange={handleHistoryChange}
             placeholder="Enter historical information"
           />
+
         </div>
 
         <button
           className="add-btn"
           onClick={addHistory}
-          disabled={historyLoading}
+          disabled={
+            historyLoading || !sportId
+          }
         >
           {historyLoading
             ? "Adding History..."
@@ -1502,7 +1802,9 @@ function Cricket() {
         <button
           className="add-btn"
           onClick={addRecord}
-          disabled={recordLoading}
+          disabled={
+            recordLoading || !sportId
+          }
         >
           {recordLoading
             ? "Adding Record..."
