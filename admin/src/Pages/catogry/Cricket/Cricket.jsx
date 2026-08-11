@@ -823,16 +823,11 @@ function Cricket() {
   // =========================================================
 
   return (
-    <div className="cricket-page">
+    <div className="cricket-admin">
 
-      <div className="page-header">
-        <span>AISI ADMINISTRATION</span>
-
+      <div className="admin-header">
         <h1>Cricket Management</h1>
-
-        <p>
-          Add and manage cricket information.
-        </p>
+        <p>Add and manage cricket information.</p>
       </div>
 
       {/* =====================================================
